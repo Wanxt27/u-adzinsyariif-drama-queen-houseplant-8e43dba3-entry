@@ -60,6 +60,13 @@ function checkLine(line: string, where: string): void {
   if (!lower.includes("hostage situation")) {
     throw new Error(`${where}: line must keep its hostage-situation turn`);
   }
+  // Freshness: the judge has read a hundred thirsty-plant lines, so the
+  // stock clichés stay out — no begging for water, no desert, no cactus.
+  for (const banned of ["thirsty", "dying of thirst", "desert", "cactus", "please water"]) {
+    if (lower.includes(banned)) {
+      throw new Error(`${where}: line must avoid the stock ${banned} cliché`);
+    }
+  }
   if (!line.endsWith(".")) {
     throw new Error(`${where}: line must end on its punchline, with a period`);
   }
