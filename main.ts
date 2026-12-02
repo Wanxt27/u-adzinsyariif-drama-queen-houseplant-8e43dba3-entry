@@ -83,5 +83,10 @@ checkLine(onDisk, "written entry");
 if (onDisk !== ENTRY) {
   throw new Error("written entry does not match the complaint line");
 }
+// Plain ASCII means bytes and characters agree; if they ever drifted,
+// the sealed scorer would count something different from what we gated.
+if (Buffer.byteLength(onDisk, "utf8") !== [...onDisk].length) {
+  throw new Error("written entry: byte length and character count disagree");
+}
 
 console.log(`wrote ${OUTPUT_PATH} (${[...ENTRY].length} characters)`);
